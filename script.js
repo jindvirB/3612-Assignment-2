@@ -1,4 +1,27 @@
 document.addEventListener("DOMContentLoaded", () => {
+    //get product data
+    (async function getProducts() {
+        let products = JSON.parse(localStorage.getItem("products"))
+        if (!products) {
+            try {
+                const resp = await fetch("https://dummyjson.com/products?limit=100")
+                if (resp.ok) {
+                    const data = await resp.json()
+                    products = data.products
+                    localStorage.setItem("products", JSON.stringify(products))
+                } else {
+                    throw new Error("fetch to " + url + " failed")
+                }
+            } catch(err) {
+                //do something with error
+            }
+        }
+        // renderBrowse(products)
+        // renderCategory(products)
+        // other views might need own renderers to set up but happen outside of this async
+        // no product info at first
+    })();
+
     const home = document.querySelector("#home")
     const browse = document.querySelector("#browse")
     const category = document.querySelector("#category")
