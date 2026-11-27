@@ -10,18 +10,47 @@ document.addEventListener("DOMContentLoaded", () => {
                     products = data.products
                     localStorage.setItem("products", JSON.stringify(products))
                 } else {
-                    throw new Error("fetch to " + url + " failed")
+                    throw new Error("fetch failed")
                 }
             } catch(err) {
                 //do something with error
+                console.log("error during fetch")
             }
         }
         // renderBrowse(products)
-        // renderCategory(products)
+        renderCategory(products)
         // other views might need own renderers to set up but happen outside of this async
         // no product info at first
     })();
 
+    function renderCategory(products) {
+        const categories = new Set()
+
+        for (let prod of products) {
+            categories.add(prod.category)
+        }
+
+        const categoryList = document.querySelector("#categoryList")
+        categoryList.innerHTML=""
+        const tmpCategoryCard = document.querySelector("#tmpCategoryCard")
+
+        for (let cate of categories) {
+            //make clone of template
+            const clone = tmpCategoryCard.content.cloneNode(true)
+            //modify clone into new category card
+            const prod = products.find(p => p.category === cate)
+            const categoryImage = prod.thumbnail
+            clone.querySelector("img").setAttribute("src", categoryImage)
+            clone.querySelector("p").textContent = cate
+            //add new category card to list
+            const card = clone.firstElementChild
+            card.addEventListener("click", () => browseCategory(cate))
+            categoryList.appendChild(card)
+        }
+    }
+
+
+    //handle view switching
     const home = document.querySelector("#home")
     const browse = document.querySelector("#browse")
     const category = document.querySelector("#category")
@@ -29,8 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const cart = document.querySelector("#cart")
     //const singleProduct = document.querySelector("#singleproduct")
 
-
-    //handle view switching
     document.querySelectorAll(".homeSwitcher").forEach(element => element.addEventListener("click", () => viewChange(home)))
     document.querySelectorAll(".browseSwitcher").forEach(element => element.addEventListener("click", () => viewChange(browse)))
     document.querySelectorAll(".categorySwitcher").forEach(element => element.addEventListener("click", () => viewChange(category)))
@@ -49,5 +76,10 @@ document.addEventListener("DOMContentLoaded", () => {
         
         //show selected view
         selected.classList.remove("hidden")
+    }
+
+    function browseCategory(cate) {
+        viewChange(browse)
+        //add filter for selected category
     }
 });
