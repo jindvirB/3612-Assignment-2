@@ -34,52 +34,52 @@ document.addEventListener("DOMContentLoaded", () => {
         categoryList.innerHTML=""
         const tmpCategoryCard = document.querySelector("#tmpCategoryCard")
 
-        for (let cate of categories) {
+        for (let category of categories) {
             //make clone of template
             const clone = tmpCategoryCard.content.cloneNode(true)
             //modify clone into new category card
-            const prod = products.find(p => p.category === cate)
+            const prod = products.find(p => p.category === category)
             const categoryImage = prod.thumbnail
             clone.querySelector("img").setAttribute("src", categoryImage)
-            clone.querySelector("p").textContent = cate
+            clone.querySelector("p").textContent = category
             //add new category card to list
             const card = clone.firstElementChild
-            card.addEventListener("click", () => browseCategory(cate))
+            card.addEventListener("click", () => browseCategory(category))
             categoryList.appendChild(card)
         }
     }
 
 
     //handle view switching
-    const home = document.querySelector("#home")
-    const browse = document.querySelector("#browse")
-    const category = document.querySelector("#category")
-    const about = document.querySelector("#about")
-    const cart = document.querySelector("#cart")
-    //const singleProduct = document.querySelector("#singleproduct")
+    const homeView = document.querySelector("#home")
+    const browseView = document.querySelector("#browse")
+    const categoryView = document.querySelector("#category")
+    const aboutView = document.querySelector("#about")
+    const cartView = document.querySelector("#cart")
+    //const singleProductView = document.querySelector("#singleproduct")
 
-    document.querySelectorAll(".homeSwitcher").forEach(element => element.addEventListener("click", () => viewChange(home)))
-    document.querySelectorAll(".browseSwitcher").forEach(element => element.addEventListener("click", () => viewChange(browse)))
-    document.querySelectorAll(".categorySwitcher").forEach(element => element.addEventListener("click", () => viewChange(category)))
-    document.querySelectorAll(".aboutSwitcher").forEach(element => element.addEventListener("click", () => viewChange(about)))
-    document.querySelectorAll(".cartSwitcher").forEach(element => element.addEventListener("click", () => viewChange(cart)))
-    //document.querySelector(".singleProductSwitcher").addEventListener("click", () => viewChange(singleProduct))
+    document.querySelectorAll(".homeSwitcher").forEach(element => element.addEventListener("click", () => viewChange(homeView)))
+    document.querySelectorAll(".browseSwitcher").forEach(element => element.addEventListener("click", () => viewChange(browseView)))
+    document.querySelectorAll(".categorySwitcher").forEach(element => element.addEventListener("click", () => viewChange(categoryView)))
+    document.querySelectorAll(".aboutSwitcher").forEach(element => element.addEventListener("click", () => viewChange(aboutView)))
+    document.querySelectorAll(".cartSwitcher").forEach(element => element.addEventListener("click", () => viewChange(cartView)))
+    //document.querySelector(".singleProductSwitcher").addEventListener("click", () => viewChange(singleProductView))
 
     function viewChange(selected) {
         //hide all views
-        home.classList.add("hidden")
-        browse.classList.add("hidden")
-        category.classList.add("hidden")
-        about.classList.add("hidden")
-        cart.classList.add("hidden")
-        //singleProduct.classList.add("hidden")
+        homeView.classList.add("hidden")
+        browseView.classList.add("hidden")
+        categoryView.classList.add("hidden")
+        aboutView.classList.add("hidden")
+        cartView.classList.add("hidden")
+        //singleProductView.classList.add("hidden")
         
         //show selected view
         selected.classList.remove("hidden")
     }
 
-    function browseCategory(cate) {
-        viewChange(browse)
+    function browseCategory(category) {
+        viewChange(browseView)
         //add filter for selected category
     }
 });
