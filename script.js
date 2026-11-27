@@ -17,11 +17,31 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.log("error during fetch")
             }
         }
-        // renderBrowse(products)
+        renderBrowse(products)
         renderCategory(products)
         // other views might need own renderers to set up but happen outside of this async
         // no product info at first
     })();
+
+    function renderBrowse(products) {
+        const productList = document.querySelector("#productList")
+        productList.innerHTML=""
+        const tmpProductCard = document.querySelector("#tmpProductCard")
+
+        for (let prod of products) {
+            //make clone of template
+            const clone = tmpProductCard.content.cloneNode(true)
+            //modify clone into new product card
+            clone.querySelector("img").setAttribute("src", prod.thumbnail)
+            clone.querySelector(".title").textContent = prod.title
+            clone.querySelector(".price").textContent = prod.price
+            //add new product card to list
+            const card = clone.firstElementChild
+            card.addEventListener("click", () => viewProduct(prod))
+            //add event listener for button to add to cart
+            productList.appendChild(card)
+        }
+    }
 
     function renderCategory(products) {
         const categories = new Set()
@@ -56,14 +76,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const categoryView = document.querySelector("#category")
     const aboutView = document.querySelector("#about")
     const cartView = document.querySelector("#cart")
-    //const singleProductView = document.querySelector("#singleproduct")
+    const singleProductView = document.querySelector("#singleproduct")
 
     document.querySelectorAll(".homeSwitcher").forEach(element => element.addEventListener("click", () => viewChange(homeView)))
     document.querySelectorAll(".browseSwitcher").forEach(element => element.addEventListener("click", () => viewChange(browseView)))
     document.querySelectorAll(".categorySwitcher").forEach(element => element.addEventListener("click", () => viewChange(categoryView)))
     document.querySelectorAll(".aboutSwitcher").forEach(element => element.addEventListener("click", () => viewChange(aboutView)))
     document.querySelectorAll(".cartSwitcher").forEach(element => element.addEventListener("click", () => viewChange(cartView)))
-    //document.querySelector(".singleProductSwitcher").addEventListener("click", () => viewChange(singleProductView))
 
     function viewChange(selected) {
         //hide all views
@@ -72,10 +91,15 @@ document.addEventListener("DOMContentLoaded", () => {
         categoryView.classList.add("hidden")
         aboutView.classList.add("hidden")
         cartView.classList.add("hidden")
-        //singleProductView.classList.add("hidden")
+        singleProductView.classList.add("hidden")
         
         //show selected view
         selected.classList.remove("hidden")
+    }
+
+    function viewProduct(product) {
+        viewChange(singleProductView)
+        //show product
     }
 
     function browseCategory(category) {
