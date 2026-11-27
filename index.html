@@ -22,12 +22,87 @@
             </article>
 
             <article id="browse" class="hidden">
-                <p>browse</p>
+                <h1>browse</h1>
+                <section id="departments">
+                    <h3> Departments </h3>
+                    <div id="nameFilter">
+                        <span> Name </span>
+                        <button class="toggleVis"></button>
+                        <input type="text">
+                    </div>
+                    <div id="categoryFilter">
+                        <span> Category </span>
+                        <button class="toggleVis"></button>
+                        <!-- fill dynamically with categories -->
+                    </div>
+                    <div id="ratingFilter"></div>
+                        <span> Rating </span>
+                        <button class="toggleVis"></button>
+                        <div>
+                            <button></button>
+                            <p> 1 </p>
+                        </div>
+                        <div>
+                            <button></button>
+                            <p> 2 </p>
+                        </div>
+                        <div>
+                            <button></button>
+                            <p> 3 </p>
+                        </div>
+                        <div>
+                            <button></button>
+                            <p> 4 </p>
+                        </div>
+                        <div>
+                            <button></button>
+                            <p> 5 </p>
+                        </div>
+                    <div id="priceFilter">
+                        <span> Price </span>
+                        <button class="toggleVis"></button>
+                        <button></button>
+                        <span> Under </span>
+                        <input type="text">
+                        <button></button>
+                        <span> Over </span>
+                        <input type="text">
+                    </div>
+                </section>
+                <section id="productBrowse">
+                    <div id="sort">
+                        <span> Sort </span>
+                        <select>
+                            <option> Product Name </option>
+                            <option> Price </option>
+                            <option> Category </option>
+                        </select>
+                    </div>
+                    <p> Results </p>
+                    <button> Clear All </button>
+                    <ul id="filterList"></ul>
+                    <ul id="productList"></ul>
+
+                    <template id="tmpfilterbtn">
+                        <li>
+                            <button> </button>
+                        </li>
+                    </template>
+                    <template id="tmpProductCard">
+                        <li>
+                            <img>
+                            <p class="title"></p>
+                            <p class="priceFilter"></p>
+                            <button></button>
+                        </li>
+                    </template>
+                </section>
             </article>
 
             <article id="category" class="hidden">
                 <h1>category</h1>
                 <ul id="categoryList"> </ul>
+
                 <template id="tmpCategoryCard">
                     <li>
                         <img> 
