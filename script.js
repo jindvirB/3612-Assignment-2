@@ -59,7 +59,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#ratingFilter select").value = ""
         document.querySelector("#underPrice").value = ""
         document.querySelector("#overPrice").value = ""
-        document.querySelector("#sort select").value = "Product Name"
         renderBrowse(products)
     }
 
