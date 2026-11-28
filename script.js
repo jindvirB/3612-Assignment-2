@@ -17,16 +17,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.log("error during fetch")
             }
         }
+        setupFilters(products)
         renderBrowse(products)
         renderCategory(products)
         // other views might need own renderers to set up but happen outside of this async
         // no product info at first
     })();
 
-    function renderBrowse(products) {
+    function setupFilters(products) {
+        const nameFilter = document.querySelector("#nameFilter")
+        const categoryFilter = document.querySelector("#categoryFilter")
+        const ratingFilter = document.querySelector("#ratingFilter")
+        const priceFilter = document.querySelector("#priceFilter")
+        const sort = document.querySelector("#sort")
+        //add filter controls (accordion, remove, feedback, etc. )
+
+        //later add call filter update or alt make all again every render
+        nameFilter.querySelector("input").addEventListener("input", () => renderBrowse(products))
+        categoryFilter.querySelector("select").addEventListener("change", () => renderBrowse(products))
+        ratingFilter.querySelector("select").addEventListener("change", () => renderBrowse(products))
+        priceFilter.querySelector("#underPrice").addEventListener("input", () => renderBrowse(products))
+        priceFilter.querySelector("#overPrice").addEventListener("input", () => renderBrowse(products))
+        sort.querySelector("select").addEventListener("change", () => renderBrowse(products))
+    }
+
+    function renderBrowse(allProducts) {
         const productList = document.querySelector("#productList")
         productList.innerHTML=""
         const tmpProductCard = document.querySelector("#tmpProductCard")
+        const products = getFilteredProducts(allProducts)
 
         for (let prod of products) {
             //make clone of template
@@ -41,6 +60,55 @@ document.addEventListener("DOMContentLoaded", () => {
             //add event listener for button to add to cart
             productList.appendChild(card)
         }
+    }
+
+    function getFilteredProducts(allProducts) {
+        let products = allProducts
+        const name = document.querySelector("#nameFilter input").value
+        const category = document.querySelector("#categoryFilter select").value
+        const rating = document.querySelector("#ratingFilter select").value
+        const upperBoundPrice = document.querySelector("#underPrice").value
+        const lowerBoundPrice = document.querySelector("#overPrice").value
+        const sort = document.querySelector("#sort select").value
+        if (name) {
+            products = products.filter(p =>
+                p.title.trim().toLowerCase().includes(name.trim().toLowerCase())
+            )
+        }
+        if (category) {
+            products = products.filter(p =>
+                p.category === category
+            )
+        }
+        if (rating) {
+            products = products.filter(p =>
+                p.rating >= rating
+            )
+        }
+        if (upperBoundPrice) {
+            products = products.filter(p =>
+                p.price <= upperBoundPrice
+            )
+        }
+        if (lowerBoundPrice) {
+            products = products.filter(p =>
+                p.price >= lowerBoundPrice
+            )
+        }
+
+        return products.sort((a, b) => {
+            if (sort == "Product Name") {
+                return a.title.localeCompare(b.title)
+            }
+
+            if (sort == "Price") {
+                return a.price - b.price
+            }
+
+            if (sort == "Category") {
+                return a.category.localeCompare(b.category)
+            }
+        })
     }
 
     function renderCategory(products) {
