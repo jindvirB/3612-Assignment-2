@@ -71,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
         productList.innerHTML=""
         const tmpProductCard = document.querySelector("#tmpProductCard")
         const products = getFilteredProducts(allProducts)
+        populateFilterList(allProducts)
 
         if (products.length == 0) {
             productList.textContent = "No products found."
@@ -88,32 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
             card.addEventListener("click", () => viewProduct(prod))
             //add event listener for button to add to cart
             productList.appendChild(card)
-        }
-    }
-
-    function renderCategory(products) {
-        const categories = new Set()
-
-        for (let prod of products) {
-            categories.add(prod.category)
-        }
-
-        const categoryList = document.querySelector("#categoryList")
-        categoryList.innerHTML=""
-        const tmpCategoryCard = document.querySelector("#tmpCategoryCard")
-
-        for (let category of categories) {
-            //make clone of template
-            const clone = tmpCategoryCard.content.cloneNode(true)
-            //modify clone into new category card
-            const prod = products.find(p => p.category === category)
-            const categoryImage = prod.thumbnail
-            clone.querySelector("img").setAttribute("src", categoryImage)
-            clone.querySelector("p").textContent = category
-            //add new category card to list
-            const card = clone.firstElementChild
-            card.addEventListener("click", () => browseCategory(category, products))
-            categoryList.appendChild(card)
         }
     }
 
@@ -166,6 +141,75 @@ document.addEventListener("DOMContentLoaded", () => {
         })
     }
 
+    function populateFilterList(products) {
+        const filterList = document.querySelector("#filterList")
+        filterList.innerHTML= ""
+
+        const name = document.querySelector("#nameFilter input")
+        const category = document.querySelector("#categoryFilter select")
+        const rating = document.querySelector("#ratingFilter select")
+        const upperBoundPrice = document.querySelector("#underPrice")
+        const lowerBoundPrice = document.querySelector("#overPrice")
+
+        if (name.value) {
+            createFilterBtn("", name, products)
+        }
+        if (category.value) {
+            createFilterBtn("", category, products)
+        }
+        if (rating.value) {
+            createFilterBtn("Rating over ", rating, products)
+        }
+        if (upperBoundPrice.value) {
+            createFilterBtn("Under $", upperBoundPrice, products)
+        }
+        if (lowerBoundPrice.value) {
+            createFilterBtn("Over $", lowerBoundPrice, products)
+        }
+    }
+
+    function createFilterBtn(string, filter, products) {
+        const filterList = document.querySelector("#filterList")
+        const tmpfilterbtn = document.querySelector("#tmpfilterbtn")
+
+        //make clone of template
+        const clone = tmpfilterbtn.content.cloneNode(true)
+        //modify clone into new filter button
+        clone.querySelector("button").textContent = string + filter.value + " X"
+        //add new category card to list
+        const btn = clone.firstElementChild
+        btn.addEventListener("click", () => {
+            filter.value =""
+            renderBrowse(products)
+        })
+        filterList.appendChild(btn)
+    }
+
+    function renderCategory(products) {
+        const categories = new Set()
+
+        for (let prod of products) {
+            categories.add(prod.category)
+        }
+
+        const categoryList = document.querySelector("#categoryList")
+        categoryList.innerHTML=""
+        const tmpCategoryCard = document.querySelector("#tmpCategoryCard")
+
+        for (let category of categories) {
+            //make clone of template
+            const clone = tmpCategoryCard.content.cloneNode(true)
+            //modify clone into new category card
+            const prod = products.find(p => p.category === category)
+            const categoryImage = prod.thumbnail
+            clone.querySelector("img").setAttribute("src", categoryImage)
+            clone.querySelector("p").textContent = category
+            //add new category card to list
+            const card = clone.firstElementChild
+            card.addEventListener("click", () => browseCategory(category, products))
+            categoryList.appendChild(card)
+        }
+    }
 
     //handle view switching
     const homeView = document.querySelector("#home")
