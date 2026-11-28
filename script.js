@@ -189,10 +189,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function createFilterBtn(string, filter, products) {
         const filterList = document.querySelector("#filterList")
-        const tmpfilterbtn = document.querySelector("#tmpfilterbtn")
+        const tmpFilterBtn = document.querySelector("#tmpFilterBtn")
 
         //make clone of template
-        const clone = tmpfilterbtn.content.cloneNode(true)
+        const clone = tmpFilterBtn.content.cloneNode(true)
         //modify clone into new filter button
         clone.querySelector("button").textContent = string + filter.value + " X"
         //add new category card to list
