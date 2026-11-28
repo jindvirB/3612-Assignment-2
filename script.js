@@ -100,6 +100,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const upperBoundPrice = document.querySelector("#underPrice").value
         const lowerBoundPrice = document.querySelector("#overPrice").value
         const sort = document.querySelector("#sort select").value
+
+        //filter product list
         if (name) {
             products = products.filter(p =>
                 p.title.trim().toLowerCase().includes(name.trim().toLowerCase())
@@ -126,6 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
             )
         }
 
+        //sort and return product list
         return products.sort((a, b) => {
             if (sort == "Product Name") {
                 return a.title.localeCompare(b.title)
@@ -151,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const upperBoundPrice = document.querySelector("#underPrice")
         const lowerBoundPrice = document.querySelector("#overPrice")
 
+        //make filter button only if filter active
         if (name.value) {
             createFilterBtn("", name, products)
         }
@@ -179,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
         //add new category card to list
         const btn = clone.firstElementChild
         btn.addEventListener("click", () => {
+            //remove filter
             filter.value =""
             renderBrowse(products)
         })
