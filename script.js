@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
             clone.querySelector("p").textContent = category
             //add new category card to list
             const card = clone.firstElementChild
-            card.addEventListener("click", () => browseCategory(category))
+            card.addEventListener("click", () => browseCategory(category, products))
             categoryList.appendChild(card)
         }
     }
@@ -195,8 +195,10 @@ document.addEventListener("DOMContentLoaded", () => {
         //show product
     }
 
-    function browseCategory(category) {
+    function browseCategory(category, products) {
         viewChange(browseView)
-        //add filter for selected category
+        clearAllFilters(products)
+        document.querySelector("#categoryFilter select").value = category
+        renderBrowse(products)
     }
 });
