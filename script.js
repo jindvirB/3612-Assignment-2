@@ -20,8 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setupFilters(products)
         renderBrowse(products)
         renderCategory(products)
-        // other views might need own renderers to set up but happen outside of this async
-        // no product info at first
     })();
 
     function setupFilters(products) {
@@ -44,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
             categorySelect.appendChild(option)
         }
 
-        //later add call filter update or alt make all again every render
         //add listeners to filters
         nameFilter.querySelector("input").addEventListener("input", () => renderBrowse(products))
         categoryFilter.querySelector("select").addEventListener("change", () => renderBrowse(products))
