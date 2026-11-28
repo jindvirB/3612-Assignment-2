@@ -71,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (products.length == 0) {
             productList.textContent = "No products found."
+            return
         }
 
         for (let prod of products) {
