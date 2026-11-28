@@ -72,6 +72,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const tmpProductCard = document.querySelector("#tmpProductCard")
         const products = getFilteredProducts(allProducts)
 
+        if (products.length == 0) {
+            productList.textContent = "No products found."
+        }
+
         for (let prod of products) {
             //make clone of template
             const clone = tmpProductCard.content.cloneNode(true)
