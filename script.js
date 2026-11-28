@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
         setupFilters(products)
+        setupProductListeners(products)
         renderBrowse(products)
         renderCategory(products)
     })();
@@ -53,6 +54,20 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#clearAll").addEventListener("click", () => clearAllFilters(products))
     }
 
+    function setupProductListeners(products) {
+        //add listener for add to cart
+        document.querySelector("#addToCart button").addEventListener("click", () => {
+            const product = JSON.parse(document.querySelector("#singleProduct").dataset.product)
+            const quantity = document.querySelector("#addToCart input").value
+            addToCart(product, quantity)
+        })
+
+        document.querySelector("#breadcrumbCat").addEventListener("click", () => {
+            const product = JSON.parse(document.querySelector("#singleProduct").dataset.product)
+            browseCategory(product.category, products)
+        })
+    }
+
     function clearAllFilters(products) {
         document.querySelector("#nameFilter input").value = ""
         document.querySelector("#categoryFilter select").value = ""
@@ -84,7 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
             //add new product card to list
             const card = clone.firstElementChild
             card.addEventListener("click", () => viewProduct(prod))
-            //add event listener for button to add to cart
+            card.querySelector("button").addEventListener("click", (e) => {
+                e.stopPropagation()
+                addToCart(prod, 1)
+            })
             productList.appendChild(card)
         }
     }
@@ -213,13 +231,79 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function renderProduct(product) {
+        //add product as data to view for add to cart to use
+        document.querySelector("#singleProduct").dataset.product = JSON.stringify(product)
+
+        //set breadcrumb text
+        document.querySelector("#breadcrumbCat").textContent = product.category
+        document.querySelector("#breadcrumbTitle").textContent = product.title
+
+        //set product info
+        document.querySelector("#prodImg").setAttribute("src", product.images[0])
+        document.querySelector("#prodTitle").textContent = product.title 
+        document.querySelector("#prodPrice").textContent = "$" + product.price
+        document.querySelector("#prodSKU").textContent = product.sku
+        //todo replace with function to make number of stars
+        document.querySelector("#prodRating").textContent = "Rating: " + product.rating
+        document.querySelector("#prodStock").textContent = product.availabilityStatus
+        document.querySelector("#prodDesc").textContent = product.description
+
+        //make tags
+        const tagList = document.querySelector("#prodTags")
+        const tmpTag = document.querySelector("#tmpTag")
+        tagList.innerHTML = ""
+        for (let tag of product.tags) {
+            //make clone of template
+            const clone = tmpTag.content.cloneNode(true)
+            //modify clone into new tag
+            clone.querySelector("span").textContent = tag
+            //add new category card to list
+            const tagElement = clone.firstElementChild
+            tagList.appendChild(tagElement)
+        }
+
+        //set specifications
+        document.querySelector("#weight").textContent = product.weight + "kg" 
+        document.querySelector("#dimensions").textContent = "Width: " + product.dimensions.width + " cm X " +
+            "Height: " + product.dimensions.height + " cm X " + "Depth: " + product.dimensions.depth + " cm"
+        document.querySelector("#warranty").textContent = product.warrantyInformation
+        document.querySelector("#shippingInfo").textContent = product.shippingInformation
+        document.querySelector("#returnPolicy").textContent = product.returnPolicy
+
+        //make reviews
+        const reviewList = document.querySelector("#reviewList")
+        const tmpReview = document.querySelector("#tmpReview")
+        reviewList.innerHTML = ""
+        for (let review of product.reviews) {
+            //make clone of template
+            const clone = tmpReview.content.cloneNode(true)
+            //modify clone into new review
+            clone.querySelector(".rating").textContent = review.rating
+            clone.querySelector(".name").textContent = review.reviewerName
+            clone.querySelector(".date").textContent = review.date.slice(0, 10)
+            clone.querySelector(".comment").textContent = review.comment
+            //add new review to list
+            const reviewElement = clone.firstElementChild
+            reviewList.appendChild(reviewElement)
+        }
+    }
+
+    function addToCart(product, quantity) {
+        if (!quantity) {
+            quantity = 1
+        }
+
+        console.log(quantity + " of " + product.title)
+    }
+
     //handle view switching
     const homeView = document.querySelector("#home")
     const browseView = document.querySelector("#browse")
     const categoryView = document.querySelector("#category")
     const aboutView = document.querySelector("#about")
     const cartView = document.querySelector("#cart")
-    const singleProductView = document.querySelector("#singleproduct")
+    const singleProductView = document.querySelector("#singleProduct")
 
     document.querySelectorAll(".homeSwitcher").forEach(element => element.addEventListener("click", () => viewChange(homeView)))
     document.querySelectorAll(".browseSwitcher").forEach(element => element.addEventListener("click", () => viewChange(browseView)))
@@ -242,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function viewProduct(product) {
         viewChange(singleProductView)
-        //show product
+        renderProduct(product)
     }
 
     function browseCategory(category, products) {

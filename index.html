@@ -110,8 +110,54 @@
                 <p> about </p>
             </dialog>
 
-            <article id="singleproduct" class="hidden">
-                <p> product </p>
+            <article id="singleProduct" class="hidden">
+                <nav>
+                    <span class="homeSwitcher"> Home </span>
+                    <span id="breadcrumbCat"> </span>
+                    <span id="breadcrumbTitle"></span>
+                </nav>
+                <section id="productInfo">
+                    <img id="prodImg">
+                    <h1 id="prodTitle"></h1>
+                    <p id="prodPrice"></p>
+                    <p id="prodSKU"></p>
+                    <p id="prodRating"></p>
+                    <ul id="prodTags"></ul>
+                    <template id="tmpTag">
+                        <li>
+                            <span></span>
+                        </li>
+                    </template>
+                    <p id="prodStock"></p>
+                    <p id="prodDesc"></p>
+                    <div id="addToCart">
+                        <span> Quantity </span>
+                        <input type="text" placeholder="1">
+                        <button> Add to Cart </button>
+                    </div>
+                </section>
+                <section id="specifications">
+                    <span> Specifications </span>
+                    <button class="toggleVis"></button>
+                    <p id="weight"></p>
+                    <p id="dimensions"></p>
+                    <p id="warranty"></p>
+                    <p id="shippingInfo"></p>
+                    <p id="returnPolicy"></p>
+                </section>
+                <section id="reviews">
+                    <span> Reviews </span>
+                    <button class="toggleVis"></button>
+                    <ul id="reviewList"></ul>
+                </section>
+                <template id="tmpReview">
+                    <li>
+                        <p class="rating"></p>
+                        <p class="name"></p>
+                        <p class="date"></p>
+                        <p class="comment"></p>
+                    </li>
+                </template>
             </article>
         </main>
         <footer>
