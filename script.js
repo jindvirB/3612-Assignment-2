@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setupBrowseListeners()
         setupProductListeners(products)
         setupCartListeners()
+        setupAbout()
         renderBrowse(products)
         renderCategory(products)
     })();
@@ -101,6 +102,11 @@ document.addEventListener("DOMContentLoaded", () => {
             viewChange(homeView)
             localStorage.setItem("cart", JSON.stringify(shoppingCart))
         })
+    }
+    function setupAbout() {
+        const dialog = document.querySelector("dialog")
+        document.querySelector(".aboutSwitcher").addEventListener("click", () => dialog.showModal())
+        document.querySelector("#closeAbout").addEventListener("click", () => dialog.close())
     }
 
     function clearAllFilters(products) {
@@ -471,14 +477,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const homeView = document.querySelector("#home")
     const browseView = document.querySelector("#browse")
     const categoryView = document.querySelector("#category")
-    const aboutView = document.querySelector("#about")
     const cartView = document.querySelector("#cart")
     const singleProductView = document.querySelector("#singleProduct")
 
     document.querySelectorAll(".homeSwitcher").forEach(element => element.addEventListener("click", () => viewChange(homeView)))
     document.querySelectorAll(".browseSwitcher").forEach(element => element.addEventListener("click", () => viewChange(browseView)))
     document.querySelectorAll(".categorySwitcher").forEach(element => element.addEventListener("click", () => viewChange(categoryView)))
-    document.querySelectorAll(".aboutSwitcher").forEach(element => element.addEventListener("click", () => viewChange(aboutView)))
     document.querySelectorAll(".cartSwitcher").forEach(element => element.addEventListener("click", () => viewCart()))
 
     function viewChange(selected) {
@@ -486,7 +490,6 @@ document.addEventListener("DOMContentLoaded", () => {
         homeView.classList.add("hidden")
         browseView.classList.add("hidden")
         categoryView.classList.add("hidden")
-        aboutView.classList.add("hidden")
         cartView.classList.add("hidden")
         singleProductView.classList.add("hidden")
         
