@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const shoppingCart = [];
+    let shoppingCart = JSON.parse(localStorage.getItem("cart"));
+    if (!shoppingCart) {
+        shoppingCart = []
+    }
+    updateCartTotal();
     //get product data
     (async function getProducts() {
         let products = JSON.parse(localStorage.getItem("products"))
@@ -95,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateCartTotal()
             renderCart()
             viewChange(homeView)
+            localStorage.setItem("cart", JSON.stringify(shoppingCart))
         })
     }
 
@@ -345,6 +350,7 @@ document.addEventListener("DOMContentLoaded", () => {
             })
         }
         updateCartTotal()
+        localStorage.setItem("cart", JSON.stringify(shoppingCart))
     }
 
     function removeFromCart(product) {
@@ -355,6 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         updateCartTotal()
         renderCart()
+        localStorage.setItem("cart", JSON.stringify(shoppingCart))
     }
 
     function updateCartTotal() {
@@ -363,10 +370,6 @@ document.addEventListener("DOMContentLoaded", () => {
             total += Number(item.quantity)
         }
         document.querySelector(".cartSwitcher span").textContent = total
-
-            
-        console.log(shoppingCart)
-
     }
 
     function renderCart() {
