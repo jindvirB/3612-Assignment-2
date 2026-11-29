@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    //get shopping cart from storage
     let shoppingCart = JSON.parse(localStorage.getItem("cart"));
     if (!shoppingCart) {
         shoppingCart = []
@@ -357,6 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         updateCartTotal()
         localStorage.setItem("cart", JSON.stringify(shoppingCart))
+        toastHandler((quantity +" of "+ product.title + " Added To Cart"))
     }
 
     function removeFromCart(product) {
@@ -512,5 +514,15 @@ document.addEventListener("DOMContentLoaded", () => {
     function viewCart() {
         viewChange(cartView)
         renderCart()
+    }
+
+    function toastHandler(message) { 
+    const bar = document.querySelector("#toast"); 
+    bar.classList.remove("hidden") 
+    bar.textContent = message; 
+       // hide toast after four seconds 
+    setTimeout(() => { 
+        bar.classList.add("hidden") 
+    },4000); 
     }
 });
