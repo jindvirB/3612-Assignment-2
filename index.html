@@ -5,12 +5,12 @@
         <script src="script.js"></script>
     </head>
     <body class="bg-amber-50 text-amber-950">
-        <header class="flex items-center p-4 border-b bg-amber-100 border-b-4 border-orange-700">
+        <header class="flex items-center p-4 text-xl font-semi-bold bg-amber-100 border-b-4 border-orange-700">
             <div class="flex-1">
                 <img src="Logo.png" alt="Sahara" class="homeSwitcher cursor-pointer h-12">
             </div>
             <nav>
-                <ul class="flex divide-x">
+                <ul class="flex divide-x-2">
                     <li class="p-4"><button class="homeSwitcher cursor-pointer hover:text-orange-600"> Home </button></li>
                     <li class="p-4"><button class="browseSwitcher cursor-pointer hover:text-orange-600"> Browse </button></li>
                     <li class="p-4"><button class="categorySwitcher cursor-pointer hover:text-orange-600"> Category </button></li>
@@ -22,9 +22,9 @@
             </div>
         </header>
         <main>
-            <article id="home" class="p-4 text-center">
+            <article id="home" class="p-10">
                 <img class="mx-auto" src="Logo.png" alt="Sahara">
-                <p> We deliver everything from A to R (anything T to Z may or may not ship)</p>
+                <p class="text-3xl text-center"> We deliver everything from A to R (anything T to Z may or may not ship)</p>
             </article>
 
             <article id="browse" class="hidden">
@@ -96,14 +96,14 @@
                 </section>
             </article>
 
-            <article id="category" class="hidden">
-                <h1>category</h1>
-                <ul id="categoryList"> </ul>
+            <article id="category" class="p-4 hidden">
+                <h1 class="my-4 text-center text-3xl font-bold ">Categories</h1>
+                <ul id="categoryList" class="grid grid-cols-4 gap-6"> </ul>
 
                 <template id="tmpCategoryCard">
-                    <li>
-                        <img> 
-                        <p> </p>
+                    <li class="group cursor-pointer rounded-lg border-3 border-orange-700 bg-amber-100 hover:border-orange-600 hover:shadow-lg">
+                        <img class="h-40 w-full object-contain"> 
+                        <p class="border-t-3 border-orange-700 text-center text-xl font-semi-bold capitalize group-hover:border-orange-600"> </p>
                     </li>
                 </template>
             </article>
@@ -218,7 +218,7 @@
         </main>
         <footer class="p-4 border-t-4 border-orange-700 bg-amber-100">
             <a class= "text-orange-600 hover:text-orange-950 underline"href="https://github.com/jindvirB/3612-Assignment-2">Github </a>
-            <p class=" text-xs text-amber-800"> legal notice: we are not responsible for any deliveries that don't arrive remember we 
+            <p class=" text-xs text-amber-800"> Legal Notice: we are not responsible for any deliveries that don't arrive remember we 
                 deliver everything from A to R (anything T to Z may or may not ship)</p>
         </footer>
     </body>
