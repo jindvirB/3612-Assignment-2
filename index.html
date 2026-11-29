@@ -180,35 +180,39 @@
                 <p> about </p>
             </dialog>
 
-            <article id="singleProduct" class="hidden">
+            <article id="singleProduct" class="p-4 hidden space-y-4">
                 <nav>
-                    <span class="homeSwitcher"> Home </span>
-                    <span id="breadcrumbCat"> </span>
+                    <span class="homeSwitcher font-semibold underline cursor-pointer"> Home </span>
+                    <span> > </span>
+                    <span id="breadcrumbCat" class="font-semibold underline cursor-pointer"> </span>
+                    <span> > </span>
                     <span id="breadcrumbTitle"></span>
                 </nav>
-                <section id="productInfo">
-                    <img id="prodImg">
-                    <h1 id="prodTitle"></h1>
-                    <p id="prodPrice"></p>
-                    <p id="prodSKU"></p>
-                    <p id="prodRating"></p>
-                    <ul id="prodTags"></ul>
-                    <template id="tmpTag">
-                        <li>
-                            <span></span>
-                        </li>
-                    </template>
-                    <p id="prodStock"></p>
-                    <p id="prodDesc"></p>
-                    <div id="addToCart">
-                        <span> Quantity </span>
-                        <input type="text" placeholder="1">
-                        <button> Add to Cart </button>
-                    </div>
-                </section>
-                <section id="specifications">
+                <div class="flex">
+                    <img id="prodImg" class="flex-3 min-w-0 object-contain">
+                    <section id="productInfo" class="flex-2 bg-amber-100 rounded-lg p-4 space-y-4">
+                        <h1 id="prodTitle" class="text-4xl font-bold"></h1>
+                        <p id="prodPrice" class="text-lg font-bold"></p>
+                        <p id="prodSKU" class="text-xs text-amber-800"></p>
+                        <p id="prodRating"></p>
+                        <ul id="prodTags" class="flex items-center gap-1"></ul>
+                        <template id="tmpTag">
+                            <li>
+                                <span class="border-2 border-orange-700 rounded-lg p-1 capitalize"></span>
+                            </li>
+                        </template>
+                        <p id="prodStock"></p>
+                        <p id="prodDesc"></p>
+                        <div id="addToCart">
+                            <span> Quantity </span>
+                            <input type="text" placeholder="1" class="bg-amber-50 border border-orange-700 rounded-lg p-1">
+                            <button class="p-4 py-2 rounded-lg bg-orange-600 text-white cursor-pointer hover:bg-orange-950"> Add to Cart </button>
+                        </div>
+                    </section>
+                </div>
+                <section id="specifications" class="bg-amber-100 rounded-lg p-4 space-y-4">
                     <span> Specifications </span>
-                    <button class="toggleVis"></button>
+                    <button class="toggleVis text-end text-orange-600 cursor-pointer hover:text-orange-950"> ▼ </button>
                     <div>
                         <p id="weight"></p>
                         <p id="dimensions"></p>
@@ -217,16 +221,16 @@
                         <p id="returnPolicy"></p>
                     </div>
                 </section>
-                <section id="reviews">
+                <section id="reviews" class="bg-amber-100 rounded-lg p-4 space-y-4">
                     <span> Reviews </span>
-                    <button class="toggleVis"></button>
+                    <button class="toggleVis text-end text-orange-600 cursor-pointer hover:text-orange-950"> ▼ </button>
                     <ul id="reviewList"></ul>
                 </section>
                 <template id="tmpReview">
-                    <li>
-                        <p class="rating"></p>
+                    <li class="border-t-2 border-orange-700">
+                        <p class="rating text-xl font-semibold"></p>
                         <p class="name"></p>
-                        <p class="date"></p>
+                        <p class="date text-xs text-amber-800"></p>
                         <p class="comment"></p>
                     </li>
                 </template>

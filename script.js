@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
             //make clone of template
             const clone = tmpReview.content.cloneNode(true)
             //modify clone into new review
-            clone.querySelector(".rating").textContent = review.rating
+            clone.querySelector(".rating").textContent = "Rating: " + review.rating
             clone.querySelector(".name").textContent = review.reviewerName
             clone.querySelector(".date").textContent = review.date.slice(0, 10)
             clone.querySelector(".comment").textContent = review.comment
