@@ -14,8 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw new Error("fetch failed")
                 }
             } catch(err) {
-                //do something with error
-                console.log("error during fetch")
+                console.error(err)
+                return
             }
         }
         setupFilters(products)
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
             //modify clone into new product card
             clone.querySelector("img").setAttribute("src", prod.thumbnail)
             clone.querySelector(".title").textContent = prod.title
-            clone.querySelector(".price").textContent = prod.price
+            clone.querySelector(".price").textContent = "$" + prod.price.toFixed(2)
             //add new product card to list
             const card = clone.firstElementChild
             card.addEventListener("click", () => viewProduct(prod))
@@ -248,6 +248,9 @@ document.addEventListener("DOMContentLoaded", () => {
         //add product as data to view for add to cart to use
         document.querySelector("#singleProduct").dataset.product = JSON.stringify(product)
 
+        //reset quantity box
+        document.querySelector("#addToCart input").value = ""
+
         //set breadcrumb text
         document.querySelector("#breadcrumbCat").textContent = product.category
         document.querySelector("#breadcrumbTitle").textContent = product.title
@@ -255,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
         //set product info
         document.querySelector("#prodImg").setAttribute("src", product.images[0])
         document.querySelector("#prodTitle").textContent = product.title 
-        document.querySelector("#prodPrice").textContent = "$" + product.price
+        document.querySelector("#prodPrice").textContent = "$" + product.price.toFixed(2)
         document.querySelector("#prodSKU").textContent = product.sku
         //todo replace with function to make number of stars
         document.querySelector("#prodRating").textContent = "Rating: " + product.rating
@@ -309,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function addToCart(product, quantity) {
+        quantity = Number(quantity)
         if (!Number.isInteger(quantity) || quantity < 1) {
             quantity = 1
         }
@@ -352,6 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (shoppingCart.length == 0 ) {
             const emptyCartMsg = document.createElement("p")
             emptyCartMsg.textContent = "No items in cart"
+            document.querySelector("#itemList").innerHTML = ""
             document.querySelector("#itemList").appendChild(emptyCartMsg)
 
             document.querySelector("#shippingMethod").disabled = true
