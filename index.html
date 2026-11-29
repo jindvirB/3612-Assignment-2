@@ -103,7 +103,55 @@
             </article>
 
             <article id="cart" class="hidden">
-                <p> cart </p>
+                <h1> Shopping Cart </h1>
+                <section>
+                    <div>
+                        <span> Items </span>
+                        <span> Price </span>
+                        <span> Quantity </span>
+                        <span> Subtotal </span>
+                    </div>
+                    <ul id="itemList"></ul>
+                    <template id="tmpItem">
+                        <li>
+                            <button> - </button>
+                            <img>
+                            <p class="title"></p>
+                            <p class="price"></p>
+                            <p class="quantity"></p>
+                            <p class="subtotal"></p>
+                        </li>
+                    </template>
+                </section>
+                <section>
+                    <span> Shipping </span>
+                    <div>
+                        <select id="shippingMethod">
+                            <option> Standard </option>
+                            <option> Express </option>
+                            <option> Priority </option>
+                        </select>
+                        <select id="destination">
+                            <option> Canada </option>
+                            <option> United States </option>
+                            <option> International </option>
+                        </select>
+                    </div>
+                </section>
+                <section>
+                    <span> Summary </span>
+                    <div>
+                        <p> Merchandise </p>
+                        <p id="merchandise"></p>
+                        <p> Shipping </p>
+                        <p id="shipping"></p>
+                        <p> Tax </p>
+                        <p id="tax"></p>
+                        <p> Total </p>
+                        <p id="total"></p>
+                    </div>
+                </section>
+                <button id="Checkout"> Checkout </button>
             </article>
             
             <dialog id="about" class="hidden">

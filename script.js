@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const shoppingCart = [];
     //get product data
     (async function getProducts() {
         let products = JSON.parse(localStorage.getItem("products"))
@@ -19,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         setupFilters(products)
         setupProductListeners(products)
+        setupCartListeners()
         renderBrowse(products)
         renderCategory(products)
     })();
@@ -65,6 +67,17 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#breadcrumbCat").addEventListener("click", () => {
             const product = JSON.parse(document.querySelector("#singleProduct").dataset.product)
             browseCategory(product.category, products)
+        })
+    }
+
+    function setupCartListeners() {
+        document.querySelector("#shippingMethod").addEventListener("change", renderCart)
+        document.querySelector("#destination").addEventListener("change", renderCart)
+        document.querySelector("#checkout").addEventListener("click", () => {
+            shoppingCart.length = 0
+            updateCartTotal()
+            renderCart()
+            viewChange(homeView)
         })
     }
 
@@ -249,7 +262,20 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#prodStock").textContent = product.availabilityStatus
         document.querySelector("#prodDesc").textContent = product.description
 
-        //make tags
+        makeTags(product)
+
+        //set specifications
+        document.querySelector("#weight").textContent = product.weight + "kg" 
+        document.querySelector("#dimensions").textContent = "Width: " + product.dimensions.width + " cm X " +
+            "Height: " + product.dimensions.height + " cm X " + "Depth: " + product.dimensions.depth + " cm"
+        document.querySelector("#warranty").textContent = product.warrantyInformation
+        document.querySelector("#shippingInfo").textContent = product.shippingInformation
+        document.querySelector("#returnPolicy").textContent = product.returnPolicy
+
+        makeReviews(product)
+    }
+
+    function makeTags(product) {
         const tagList = document.querySelector("#prodTags")
         const tmpTag = document.querySelector("#tmpTag")
         tagList.innerHTML = ""
@@ -262,16 +288,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const tagElement = clone.firstElementChild
             tagList.appendChild(tagElement)
         }
+    }
 
-        //set specifications
-        document.querySelector("#weight").textContent = product.weight + "kg" 
-        document.querySelector("#dimensions").textContent = "Width: " + product.dimensions.width + " cm X " +
-            "Height: " + product.dimensions.height + " cm X " + "Depth: " + product.dimensions.depth + " cm"
-        document.querySelector("#warranty").textContent = product.warrantyInformation
-        document.querySelector("#shippingInfo").textContent = product.shippingInformation
-        document.querySelector("#returnPolicy").textContent = product.returnPolicy
-
-        //make reviews
+    function makeReviews(product) {
         const reviewList = document.querySelector("#reviewList")
         const tmpReview = document.querySelector("#tmpReview")
         reviewList.innerHTML = ""
@@ -290,11 +309,134 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function addToCart(product, quantity) {
-        if (!quantity) {
+        if (!Number.isInteger(quantity) || quantity < 1) {
             quantity = 1
         }
+        
+        const item = shoppingCart.find(i => i.product.title == product.title)
 
-        console.log(quantity + " of " + product.title)
+        if (item) {
+            item.quantity += Number(quantity)
+        } else {
+            shoppingCart.push({
+                product: product,
+                quantity: Number(quantity)
+            })
+        }
+        updateCartTotal()
+    }
+
+    function removeFromCart(product) {
+        const index = shoppingCart.findIndex(i => i.product.title == product.title)
+
+        if (index != -1) {
+            shoppingCart.splice(index, 1)
+        }
+        updateCartTotal()
+        renderCart()
+    }
+
+    function updateCartTotal() {
+        let total = 0
+        for (let item of shoppingCart) {
+            total += Number(item.quantity)
+        }
+        document.querySelector(".cartSwitcher span").textContent = total
+
+            
+        console.log(shoppingCart)
+
+    }
+
+    function renderCart() {
+        if (shoppingCart.length == 0 ) {
+            const emptyCartMsg = document.createElement("p")
+            emptyCartMsg.textContent = "No items in cart"
+            document.querySelector("#itemList").appendChild(emptyCartMsg)
+
+            document.querySelector("#shippingMethod").disabled = true
+            document.querySelector("#destination").disabled = true
+            document.querySelector("#checkout").disabled = true
+        } else {
+            makeItemList()
+            document.querySelector("#shippingMethod").disabled = false
+            document.querySelector("#destination").disabled = false
+            document.querySelector("#checkout").disabled = false
+        }
+
+        //calculate summary
+        let merchandise = 0
+        for (let item of shoppingCart) {
+            merchandise += item.product.price * item.quantity
+        }
+        const costs = getCosts(merchandise)
+
+        document.querySelector("#merchandise").textContent = "$"  + merchandise.toFixed(2)
+        document.querySelector("#shipping").textContent = "$" + costs.shipping.toFixed(2)
+        document.querySelector("#tax").textContent = "$" + costs.tax.toFixed(2)
+        document.querySelector("#total").textContent = "$" + (merchandise + costs.tax + costs.shipping).toFixed(2)
+    }
+
+    function getCosts(merchandise) {
+        const costs = {}
+        const shipping = document.querySelector("#shippingMethod").value
+        const destination = document.querySelector("#destination").value
+        if (destination == "Canada") {
+            costs.tax = merchandise * 0.05
+        } else {
+            costs.tax = 0
+        }
+
+        if (merchandise == 0) {
+            costs.shipping = 0
+            return costs
+        }
+        if (shipping == "Standard") {
+            if (destination == "Canada") {
+                costs.shipping = 10
+                return costs
+            }
+            if (destination == "United States") {
+                costs.shipping = 15
+                return costs
+            }
+            costs.shipping = 20
+            return costs
+        }
+        if (shipping == "Express") {
+            if (destination == "International") {
+                costs.shipping = 30
+                return costs
+            }
+            costs.shipping = 25
+            return costs
+        }
+        if (destination == "Canada") {
+                costs.shipping = 25
+                return costs
+            }
+            costs.shipping = 50
+            return costs
+    }
+
+    function makeItemList() {
+        const itemList = document.querySelector("#itemList")
+        const tmpItem = document.querySelector("#tmpItem")
+        itemList.innerHTML = ""
+        for (let item of shoppingCart) {
+            //make clone of template
+            const clone = tmpItem.content.cloneNode(true)
+            //modify clone into new item
+            clone.querySelector("button").addEventListener("click", () => removeFromCart(item.product))
+            clone.querySelector("img").setAttribute("src", item.product.thumbnail)
+            clone.querySelector(".title").textContent = item.product.title
+            clone.querySelector(".price").textContent = "$" + item.product.price.toFixed(2)
+            clone.querySelector(".quantity").textContent = item.quantity
+            clone.querySelector(".subtotal").textContent = "$" + (item.product.price * item.quantity).toFixed(2)
+            //add new item to list
+            const itemElement = clone.firstElementChild
+            itemList.appendChild(itemElement)
+        }
     }
 
     //handle view switching
@@ -309,7 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".browseSwitcher").forEach(element => element.addEventListener("click", () => viewChange(browseView)))
     document.querySelectorAll(".categorySwitcher").forEach(element => element.addEventListener("click", () => viewChange(categoryView)))
     document.querySelectorAll(".aboutSwitcher").forEach(element => element.addEventListener("click", () => viewChange(aboutView)))
-    document.querySelectorAll(".cartSwitcher").forEach(element => element.addEventListener("click", () => viewChange(cartView)))
+    document.querySelectorAll(".cartSwitcher").forEach(element => element.addEventListener("click", () => viewCart()))
 
     function viewChange(selected) {
         //hide all views
@@ -334,5 +476,10 @@ document.addEventListener("DOMContentLoaded", () => {
         clearAllFilters(products)
         document.querySelector("#categoryFilter select").value = category
         renderBrowse(products)
+    }
+
+    function viewCart() {
+        viewChange(cartView)
+        renderCart()
     }
 });
