@@ -388,15 +388,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         //calculate summary
         let merchandise = 0
+        let quantity = 0
         for (let item of shoppingCart) {
             merchandise += item.product.price * item.quantity
+            quantity += item.quantity
         }
         const costs = getCosts(merchandise)
+        const shippingCost = costs.shipping * quantity
 
         document.querySelector("#merchandise").textContent = "$"  + merchandise.toFixed(2)
-        document.querySelector("#shipping").textContent = "$" + costs.shipping.toFixed(2)
+        document.querySelector("#shipping").textContent = "$" + shippingCost.toFixed(2)
         document.querySelector("#tax").textContent = "$" + costs.tax.toFixed(2)
-        document.querySelector("#total").textContent = "$" + (merchandise + costs.tax + costs.shipping).toFixed(2)
+        document.querySelector("#total").textContent = "$" + (merchandise + costs.tax + shippingCost).toFixed(2)
     }
 
     function getCosts(merchandise) {
@@ -409,7 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
             costs.tax = 0
         }
 
-        if (merchandise == 0) {
+        if (merchandise == 0 || merchandise > 500) {
             costs.shipping = 0
             return costs
         }
