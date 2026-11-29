@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#nameFilter .toggleVis").addEventListener("click", () => toggleAccordion("#nameFilter input"))
         document.querySelector("#categoryFilter .toggleVis").addEventListener("click", () => toggleAccordion("#categoryFilter select"))
         document.querySelector("#ratingFilter .toggleVis").addEventListener("click", () => toggleAccordion("#ratingFilter select"))
-        document.querySelector("#priceFilter .toggleVis").addEventListener("click", () => toggleAccordion("#priceFilter div"))
+        document.querySelector("#priceFilter .toggleVis").addEventListener("click", () => toggleAccordion("#overUnderPrice"))
     }
 
     function setupProductListeners(products) {

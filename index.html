@@ -5,7 +5,7 @@
         <script src="script.js"></script>
     </head>
     <body class="bg-amber-50 text-amber-950">
-        <header class="flex items-center p-4 text-xl font-semi-bold bg-amber-100 border-b-4 border-orange-700">
+        <header class="flex items-center p-4 text-xl font-semibold bg-amber-100 border-b-4 border-orange-700">
             <div class="flex-1">
                 <img src="Logo.png" alt="Sahara" class="homeSwitcher cursor-pointer h-12">
             </div>
@@ -18,7 +18,7 @@
                 </ul>
             </nav>
             <div class="flex-1 flex justify-end">
-                <button class="cartSwitcher p-4 py-2 rounded bg-orange-600 text-white cursor-pointer hover:bg-orange-950"> Cart <span> 0 </span> </button>
+                <button class="cartSwitcher p-4 py-2 rounded-lg bg-orange-600 text-white cursor-pointer hover:bg-orange-950"> Cart <span> 0 </span> </button>
             </div>
         </header>
         <main>
@@ -28,72 +28,88 @@
             </article>
 
             <article id="browse" class="hidden">
-                <h1>browse</h1>
-                <section id="departments">
-                    <h3> Departments </h3>
-                    <div id="nameFilter">
-                        <span> Name </span>
-                        <button class="toggleVis"></button>
-                        <input type="text">
-                    </div>
-                    <div id="categoryFilter">
-                        <span> Category </span>
-                        <button class="toggleVis"></button>
-                        <select>
-                            <option> </option>
-                        </select>
-                    </div>
-                    <div id="ratingFilter">
-                        <span> Rating </span>
-                        <button class="toggleVis"></button>
-                        <select>
-                            <option> </option>
-                            <option> 1 </option>
-                            <option> 2 </option>
-                            <option> 3 </option>
-                            <option> 4 </option>
-                            <option> 5 </option>
-                        </select>
-                    </div>
-                    <div id="priceFilter">
-                        <span> Price </span>
-                        <button class="toggleVis"></button>
-                        <div>
-                            <span> Under </span>
-                            <input type="text" id="underPrice">
-                            <span> Over </span>
-                            <input type="text" id="overPrice">
+                <h1 class="my-4 text-center text-3xl font-bold"> Browse </h1>
+                <div class="flex p-4 gap-8">
+                    <section id="departments" class=" flex-1 bg-amber-100 rounded-lg p-4 space-y-4">
+                        <h2 class="text-lg text-center font-semibold pb-6"> Departments </h2>
+                        <div id="nameFilter" class="flex flex-col gap-1">
+                            <div >
+                                <span> Name </span>
+                                <button class="toggleVis text-orange-600 cursor-pointer hover:text-orange-950"> ▼ </button>
+                            </div>
+                            <input type="text" class="bg-amber-50 border border-orange-700 rounded-lg p-1">
                         </div>
-                    </div>
-                </section>
-                <section id="productBrowse">
-                    <div id="sort">
-                        <span> Sort </span>
-                        <select>
-                            <option> Product Name </option>
-                            <option> Price </option>
-                            <option> Category </option>
-                        </select>
-                    </div>
-                    <p> Results </p>
-                    <button id="clearAll"> Clear All </button>
-                    <ul id="filterList"></ul>
-                    <ul id="productList"></ul>
+                        <div id="categoryFilter" class="flex flex-col gap-1">
+                            <div>
+                                <span> Category </span>
+                                <button class="toggleVis text-end text-orange-600 cursor-pointer hover:text-orange-950"> ▼ </button>
+                            </div>
+                            <select class="bg-amber-50 border border-orange-700 rounded-lg p-1">
+                                <option> </option>
+                            </select>
+                        </div>
+                        <div id="ratingFilter" class="flex flex-col gap-1">
+                            <div>
+                                <span> Rating </span>
+                                <button class="toggleVis text-end text-orange-600 cursor-pointer hover:text-orange-950"> ▼ </button>
+                            </div>
+                            <select class="bg-amber-50 border border-orange-700 rounded-lg p-1">
+                                <option> </option>
+                                <option> 1 </option>
+                                <option> 2 </option>
+                                <option> 3 </option>
+                                <option> 4 </option>
+                                <option> 5 </option>
+                            </select>
+                        </div>
+                        <div id="priceFilter" class="flex flex-col gap-1">
+                            <div>
+                                <span> Price </span>
+                                <button class="toggleVis text-end text-orange-600 cursor-pointer hover:text-orange-950"> ▼ </button>
+                            </div>
+                            <div id="overUnderPrice" class="flex flex-col gap-1">
+                                <span> Under </span>
+                                <input type="text" id="underPrice" class="bg-amber-50 border border-orange-700 rounded-lg p-1">
+                                <span> Over </span>
+                                <input type="text" id="overPrice" class="bg-amber-50 border border-orange-700 rounded-lg p-1">
+                            </div>
+                        </div>
+                    </section>
+                    <section id="productBrowse" class="flex-4 bg-amber-100 rounded-lg p-4 space-y-4">
+                        <div id="sort" class="text-end">
+                            <span> Sort </span>
+                            <select class="bg-amber-50 border border-orange-700 rounded-lg p-1">
+                                <option> Product Name </option>
+                                <option> Price </option>
+                                <option> Category </option>
+                            </select>
+                        </div>
+                        <div class="flex justify-center items-center gap-4">
+                            <p class="font-semibold"> Results </p>
+                            <button id="clearAll" class="p-4 py-2 rounded-lg bg-orange-600 text-white cursor-pointer hover:bg-orange-950"> Clear All </button>
+                        </div>
+                        <ul id="filterList" class="flex justify-center items-center gap-4"></ul>
+                        <ul id="productList" class="grid grid-cols-5 gap-6"></ul>
 
-                    <template id="tmpFilterBtn">
-                        <li>
-                            <button> </button>
-                        </li>
-                    </template>
-                    <template id="tmpProductCard">
-                        <li>
-                            <img>
-                            <p class="title"></p>
-                            <p class="price"></p>
-                            <button></button>
-                        </li>
-                    </template>
-                </section>
+                        <template id="tmpFilterBtn">
+                            <li>
+                                <button class="cursor-pointer border-2 border-orange-700 rounded-lg p-1 hover:border-orange-600 hover:text-orange-600"> </button>
+                            </li>
+                        </template>
+                        <template id="tmpProductCard">
+                            <li class="group cursor-pointer rounded-lg border-3 border-orange-700 bg-amber-100 hover:border-orange-600 hover:shadow-lg">
+                                <img class="h-40 w-full object-contain">
+                                <div class="flex items-center p-2 border-t-3 border-orange-700 group-hover:border-orange-600">
+                                    <div class="flex-1 font-semibold capitalize">
+                                        <p class="title"></p>
+                                        <p class="price"></p>
+                                    </div>
+                                    <button class="p-4 self-center rounded-lg bg-orange-600 text-white cursor-pointer hover:bg-orange-950"> + </button>
+                                </div>
+                            </li>
+                        </template>
+                    </section>
+                </div>
             </article>
 
             <article id="category" class="p-4 hidden">
@@ -103,7 +119,7 @@
                 <template id="tmpCategoryCard">
                     <li class="group cursor-pointer rounded-lg border-3 border-orange-700 bg-amber-100 hover:border-orange-600 hover:shadow-lg">
                         <img class="h-40 w-full object-contain"> 
-                        <p class="border-t-3 border-orange-700 text-center text-xl font-semi-bold capitalize group-hover:border-orange-600"> </p>
+                        <p class="border-t-3 border-orange-700 text-center text-xl font-semibold capitalize group-hover:border-orange-600"> </p>
                     </li>
                 </template>
             </article>
