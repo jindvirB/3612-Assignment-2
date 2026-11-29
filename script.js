@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
         setupFilters(products)
+        setupBrowseListeners()
         setupProductListeners(products)
         setupCartListeners()
         renderBrowse(products)
@@ -31,7 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const ratingFilter = document.querySelector("#ratingFilter")
         const priceFilter = document.querySelector("#priceFilter")
         const sort = document.querySelector("#sort")
-        //add filter controls (accordion, remove, feedback, etc. )
 
         //populate category options
         const categorySelect = categoryFilter.querySelector("select")
@@ -56,6 +56,14 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#clearAll").addEventListener("click", () => clearAllFilters(products))
     }
 
+    function setupBrowseListeners() {
+        //add listeners to accordion control
+        document.querySelector("#nameFilter .toggleVis").addEventListener("click", () => toggleAccordion("#nameFilter input"))
+        document.querySelector("#categoryFilter .toggleVis").addEventListener("click", () => toggleAccordion("#categoryFilter select"))
+        document.querySelector("#ratingFilter .toggleVis").addEventListener("click", () => toggleAccordion("#ratingFilter select"))
+        document.querySelector("#priceFilter .toggleVis").addEventListener("click", () => toggleAccordion("#priceFilter div"))
+    }
+
     function setupProductListeners(products) {
         //add listener for add to cart
         document.querySelector("#addToCart button").addEventListener("click", () => {
@@ -64,10 +72,19 @@ document.addEventListener("DOMContentLoaded", () => {
             addToCart(product, quantity)
         })
 
+        //listener for breadcrumb category 
         document.querySelector("#breadcrumbCat").addEventListener("click", () => {
             const product = JSON.parse(document.querySelector("#singleProduct").dataset.product)
             browseCategory(product.category, products)
         })
+
+        //add accordion controls
+        document.querySelector("#specifications .toggleVis").addEventListener("click", () => toggleAccordion("#specifications div"))
+        document.querySelector("#reviews .toggleVis").addEventListener("click", () => toggleAccordion("#reviews ul"))
+    }
+
+    function toggleAccordion(elementQuerry) {
+        document.querySelector(elementQuerry).classList.toggle("hidden")
     }
 
     function setupCartListeners() {
