@@ -124,56 +124,70 @@
                 </template>
             </article>
 
-            <article id="cart" class="hidden">
-                <h1> Shopping Cart </h1>
-                <section>
-                    <div>
-                        <span> Items </span>
-                        <span> Price </span>
-                        <span> Quantity </span>
-                        <span> Subtotal </span>
+            <article id="cart" class="p-4 hidden">
+                <h1 class="my-4 text-center text-3xl font-bold"> Shopping Cart </h1>
+                <section  class="space-y-2">
+                    <div class="flex ">
+                        <span class="flex-1"></span>
+                        <span class="flex-2"> Items </span>
+                        <span class="flex-6"></span>
+                        <span class="flex-2"> Price </span>
+                        <span class="flex-2"> Quantity </span>
+                        <span class="flex-2"> Subtotal </span>
                     </div>
-                    <ul id="itemList"></ul>
+                    <ul id="itemList" class="space-y-2"></ul>
                     <template id="tmpItem">
-                        <li>
-                            <button> - </button>
-                            <img>
-                            <p class="title"></p>
-                            <p class="price"></p>
-                            <p class="quantity"></p>
-                            <p class="subtotal"></p>
+                        <li class="flex items-center border-t-2 border-orange-700">
+                            <div class="flex-1">
+                                <button class="p-4 py-2 rounded-lg bg-orange-600 text-white cursor-pointer hover:bg-orange-950"> - </button>
+                            </div>
+                            <img class="flex-2 min-w-0 object-contain">
+                            <p class="title flex-6"></p>
+                            <p class="price flex-2"></p>
+                            <p class="quantity flex-2"></p>
+                            <p class="subtotal flex-2"></p>
                         </li>
                     </template>
                 </section>
-                <section>
-                    <span> Shipping </span>
-                    <div>
-                        <select id="shippingMethod">
-                            <option> Standard </option>
-                            <option> Express </option>
-                            <option> Priority </option>
-                        </select>
-                        <select id="destination">
-                            <option> Canada </option>
-                            <option> United States </option>
-                            <option> International </option>
-                        </select>
-                    </div>
-                </section>
-                <section>
-                    <span> Summary </span>
-                    <div>
-                        <p> Merchandise </p>
-                        <p id="merchandise"></p>
-                        <p> Shipping </p>
-                        <p id="shipping"></p>
-                        <p> Tax </p>
-                        <p id="tax"></p>
-                        <p> Total </p>
-                        <p id="total"></p>
-                    </div>
-                </section>
-                <button id="checkout"> Checkout </button>
+                <div class="flex gap-4">
+                    <section class="flex-2 bg-amber-100 rounded-lg p-4 space-y-4">
+                        <h2 class="text-lg text-center font-semibold pb-6"> Shipping </h2>
+                        <div class="space-y-4">
+                            <select id="shippingMethod" class="block bg-amber-50 border border-orange-700 rounded-lg p-1 disabled:cursor-not-allowed disabled:opacity-50">
+                                <option> Standard </option>
+                                <option> Express </option>
+                                <option> Priority </option>
+                            </select>
+                            <select id="destination" class="block bg-amber-50 border border-orange-700 rounded-lg p-1 disabled:cursor-not-allowed disabled:opacity-50">
+                                <option> Canada </option>
+                                <option> United States </option>
+                                <option> International </option>
+                            </select>
+                        </div>
+                    </section>
+                    <section class="flex-3 bg-amber-100 rounded-lg p-4 space-y-4">
+                        <h2 class="text-lg text-center font-semibold pb-6"> Summary </h2>
+                        <div class="space-y-4">
+                            <div class="flex">
+                                <p class="flex-1"> Merchandise </p>
+                                <p id="merchandise"></p>   
+                            </div>
+                            <div class="flex">
+                                <p class="flex-1"> Shipping </p>
+                                <p id="shipping"></p>
+                            </div>
+                            <div class="flex">
+                                <p class="flex-1"> Tax </p>
+                                <p id="tax"></p>
+                            </div>  
+                            <div class="flex">
+                                <p class="flex-1"> Total </p>
+                                <p id="total"></p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <button id="checkout" class=" block p-4 py-2 mt-2 ml-auto rounded-lg bg-orange-600 text-white cursor-pointer hover:bg-orange-950 disabled:cursor-not-allowed disabled:opacity-50"> Checkout </button>
             </article>
             
             <dialog id="about" class="hidden">
