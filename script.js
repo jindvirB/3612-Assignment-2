@@ -289,7 +289,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#prodTitle").textContent = product.title 
         document.querySelector("#prodPrice").textContent = "$" + product.price.toFixed(2)
         document.querySelector("#prodSKU").textContent = product.sku
-        //todo replace with function to make number of stars
         document.querySelector("#prodRating").textContent = "Rating: " + product.rating
         document.querySelector("#prodStock").textContent = product.availabilityStatus
         document.querySelector("#prodDesc").textContent = product.description
